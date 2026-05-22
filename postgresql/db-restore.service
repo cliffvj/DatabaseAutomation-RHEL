@@ -1,0 +1,16 @@
+[Unit]
+Description=Manual Enterprise Database Disaster Recovery Engine
+After=postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+EnvironmentFile=/var/backups/db/restore.env
+ExecStart=/var/backups/db/pg_systemd_restore.sh
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

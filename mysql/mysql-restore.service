@@ -1,0 +1,16 @@
+[Unit]
+Description=Manual Enterprise MySQL Database Disaster Recovery Engine
+After=mysqld.service
+Wants=mysqld.service
+
+[Service]
+Type=oneshot
+User=mysql
+Group=mysql
+EnvironmentFile=/var/backups/db/restore.env
+ExecStart=/var/backups/db/mysql_systemd_restore.sh
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
